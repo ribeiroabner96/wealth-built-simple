@@ -28,7 +28,7 @@ Electronics, Garden, Pet Supplies, Baby & Kids.
    - Use the same header, navigation, footer, and affiliate disclosure as the other pages.
    - Use the product's own illustrative image (never the Amazon photo).
    - Write the description in English, with the same product shown in the image.
-   - Add a clear "View on Amazon" button with the US Amazon affiliate link.
+   - Add a clear, prominent button with the exact text `Check Current Price on Amazon` linking to the US Amazon affiliate link.
    - Do not invent prices, features, or reviews. Do not put a price in the image.
 2. Add one entry to `products.json` for that product:
    ```json
@@ -48,7 +48,8 @@ Electronics, Garden, Pet Supplies, Baby & Kids.
 - **Never delete old product pages.** Old pages and old Pins can still generate sales.
   Only remove a page if the product is discontinued or its Amazon link is broken.
 - **Never use the Amazon product photo.** Use a new illustrative image that keeps the product recognizable.
-- Prices change often. Do not state a fixed price on the site unless it is checked at that moment; the price on Amazon at purchase time is the real price.
+- **Never show a fixed price, discount, or stock level on a product page.** Prices, discounts, and stock change often on Amazon. Do not write a price, a discount percentage, or "in stock / out of stock" on the page or in the image.
+- **Amazon button text (always the same):** `Check Current Price on Amazon` — a prominent button linking to the product on Amazon with the affiliate link. The reader checks the current price on Amazon at purchase time; that is the real price.
 - Keep every page in English for the US store. Other countries/languages get their own folder later (for example `ca/`, `uk/`), reusing the same structure — do not rebuild the site.
 - No passwords, tokens, or keys in this repository, ever.
 
