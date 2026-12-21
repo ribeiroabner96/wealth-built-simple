@@ -118,3 +118,16 @@ site publicado) e pediu psicologia das cores: ambiente claro para a pessoa quere
 ficar. Ajuste publicado: branco/creme bem claro dominante, texto escuro legível,
 verde-pinho só em título, faixa de destaque e botão, botão âmbar chamativo,
 `color-scheme: light` + `theme-color` claro para o celular não escurecer a página.
+
+## v2.3 — ajuste para celular (2026-12-21, print do Abner)
+
+No celular dele o hero cortava na direita (texto, botões e selos fora da
+leitura) e os títulos do antes/depois se sobrepunham na divisão. Causa: o
+trecho do título com `white-space:nowrap` forçava a coluna do hero mais
+larga que a tela, e os paddings de `.hero-inner`/`.footer-inner` zeravam o
+respiro lateral do `.wrap`. Correção publicada no mesmo endereço: título
+quebra linha, grades com `minmax(0,1fr)`, respiro lateral restaurado,
+botões do hero empilham em largura total no celular, selos quebram linha,
+antes/depois sem título sobreposto e sem rotação no celular, categorias em
+2 colunas, `overflow-x:clip` e CSS com versão na URL para não ficar preso
+em cache antigo.

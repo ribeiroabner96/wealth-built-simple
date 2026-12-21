@@ -591,3 +591,68 @@ body{background:
 .site-footer a{color:var(--coin-dark)}
 .site-footer a:hover{color:var(--pine)}
 .footer-legal{border-top:1px solid #e2d9c2;color:var(--muted)}
+
+/* ---------- v2.3 mobile fit fix (2026-12-21, Abner screenshot) ----------
+   Root causes on his Android: the hero title span used white-space:nowrap
+   ("stealing your evenings."), which forced the hero grid column wider
+   than the phone screen and dragged the lede, buttons and trust badges
+   off the right edge; .hero-inner/.footer-inner padding shorthands also
+   zeroed the .wrap side padding. Fix: allow wrapping, minmax(0,1fr)
+   grid columns, side padding restored, hero buttons stack full-width
+   on phones, badges wrap, before/after card un-rotated on mobile. */
+html,body{overflow-x:clip;max-width:100%}
+.wrap{width:100%}
+img,svg,video{max-width:100%}
+p,li,h1,h2,h3,a,span,strong{overflow-wrap:break-word}
+.hero-inner{grid-template-columns:minmax(0,1fr);padding:2.4rem 1.1rem 2.8rem}
+.hero-inner>*{min-width:0}
+.hero h1{font-size:clamp(2.15rem,10.5vw,4.1rem)}
+.hero h1 .mark{white-space:normal;background:linear-gradient(transparent 64%,#ffd9a0 64%);padding:0 .08em}
+.hero h1 .mark::after{display:none}
+.hero .lede{max-width:100%}
+.btn{max-width:100%;white-space:normal}
+.trust-row li{max-width:100%}
+.footer-inner{grid-template-columns:minmax(0,1fr);padding:2.8rem 1.1rem 2.2rem}
+.footer-inner>*{min-width:0}
+.focus-grid,.steps,.tests,.guide-grid,.versus,.related-grid,.two-col,
+.product-layout,.benefit-grid,.faq{grid-template-columns:minmax(0,1fr)}
+.focus-grid>li,.cat-grid>li,.steps>*,.tests>*,.guide-grid>*{min-width:0}
+.focus-grid a>*{min-width:0}
+.cat-grid{grid-template-columns:repeat(auto-fill,minmax(min(165px,100%),1fr))}
+.thumb-row{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ba-caption{flex-wrap:wrap}
+.brand{min-width:0}
+.brand-name,.brand-tag{overflow-wrap:break-word}
+.benefit>*{min-width:0}
+.amazon-button{overflow-wrap:break-word}
+@media(min-width:700px){.versus{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:820px){
+  .focus-grid,.guide-grid,.related-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .steps,.tests{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .footer-inner{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr)}
+}
+@media(min-width:900px){.two-col{grid-template-columns:minmax(0,1.5fr) minmax(0,.9fr)}}
+@media(min-width:960px){
+  .hero-inner{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);padding:4rem 1.1rem 4.4rem}
+  .product-layout{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:640px){
+  .hero .lede{font-size:1.08rem}
+  .hero-ctas{flex-direction:column;align-items:stretch}
+  .hero-ctas .btn{width:100%;padding-inline:1rem}
+  .ba-card{transform:none;padding:.7rem}
+  .cat-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
+  .cat-card{padding:1.1rem .9rem 1rem}
+  .cat-card strong{font-size:1rem}
+  .focus-grid a{padding:1.1rem;gap:.8rem}
+  .focus-ico{width:48px;height:48px}
+  .guide-card{padding:1.7rem 1.3rem 1.4rem}
+  .email-band{padding:1.9rem 1.25rem}
+  .email-row .btn{width:100%}
+  .page-hero h1{font-size:clamp(2rem,9vw,3.4rem)}
+  .brand-name{font-size:1.05rem}
+  .brand-tag{font-size:.62rem;letter-spacing:.06em}
+  .coin{width:40px;height:40px}
+  .header-inner{padding-inline:.9rem;gap:.6rem}
+  .float-coin.c3{display:none}
+}
