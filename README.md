@@ -1,60 +1,120 @@
-# Wealth Built Simple — Affiliate Site
+# Wealth Built Simple — Site v2 (Amazon EUA via Pinterest)
 
-Static affiliate website for the United States only, for now.
-No build step, no server, no secrets, no tracking scripts, no external dependencies.
-Hosting: Cloudflare Workers Static Assets (project `wealth-built-simple`).
-Source: this GitHub repository.
+Nova versão do site intermediário, construída em 2026-12-21 a pedido do Abner e
+**publicada em 2026-12-21 com aprovação explícita dele** em
+https://wealth-built-simple.ribeiroabner96.workers.dev/ (push no repo
+`ribeiroabner96/wealth-built-simple`, branch `main`, que dispara o Cloudflare Worker
+`wealth-built-simple`). A pasta oficial publicada é `../site/` (cópia desta v2, sem
+`templates/`); esta pasta `site-v2/` guarda também o modelo interno de produto.
+Nenhuma página antiga foi apagada; todas as URLs antigas continuam existindo.
 
-## Structure
+## O que mudou na v2
 
-- `index.html` — home page
-- `us/index.html` — United States store home
-- `us/<category>/index.html` — one page per category
-- `us/<category>/<product-slug>/index.html` — one page per product (added later)
-- `about.html`, `contact.html`, `privacy-policy.html`, `affiliate-disclosure.html`, `terms-of-use.html`
-- `css/style.css` — all styling
-- `products.json` — list of products (empty `[]` for now)
-- `wrangler.toml` — Cloudflare Workers Static Assets config
+- Visual profissional americano, celular primeiro: verde-pinho profundo + creme quente,
+  verde-moeda de assinatura, botão âmbar bem visível, tipografia editorial nos títulos.
+- Página inicial de marca: hero com promessa clara, áreas de foco (cozinha, geladeira,
+  pia/bancada, organização), "como funciona" transparente (Pin → página do produto → Amazon),
+  grade das 10 categorias, guias salváveis e captura de e-mail.
+- Página `/us/` e as 10 páginas de categoria com texto de dor real, checklist
+  "o que procuramos" e estado vazio honesto ("primeiros produtos a caminho").
+- Guias salváveis (conteúdo real, sem produto falso):
+  `/us/guides/small-kitchen-counter-reset/` e `/us/guides/fridge-zones-that-stick/`,
+  prontos para receber Pin salvável.
+- Modelo de página de produto em `templates/product-template.html` (noindex, interno):
+  foto em uso, benefício curto, caixa de compra com botão fixo no celular ao rolar,
+  divulgação de afiliado junto ao botão, "por que escolhemos" e "antes de comprar, confira".
+- Páginas legais mantidas e reestilizadas: About, Contact, Affiliate Disclosure,
+  Privacy Policy (atualizada para a captura de e-mail), Terms of Use.
+- Captura de e-mail na home, categorias, guias e modelo de produto.
+  **Provedor de e-mail ainda não conectado**: `EMAIL_FORM_ENDPOINT` em `js/main.js`
+  está vazio e o formulário avisa honestamente que o cadastro abre em breve —
+  ele não finge cadastro. Ao conectar um provedor (ex.: Buttondown, ConvertKit,
+  MailerLite), preencher o endpoint e atualizar a Privacy Policy na mesma mudança.
+- Sem dependências externas, sem rastreamento, sem imagem gerada: só HTML/CSS/JS próprios
+  e ícones SVG embutidos. Imagens de produto/Pin virão do Nano Banana 3 do Abner.
 
-## Categories (US)
+## v2.1 — mais chamativa (2026-12-21, pedido do Abner)
 
-Home & Living, Kitchen, Furniture, Home Organization, Beauty, Fashion,
-Electronics, Garden, Pet Supplies, Baby & Kids.
+Ele achou a v2 simples demais e pediu visual que segure a pessoa na página
+até clicar no produto. Mudanças só em código (CSS/SVG/JS próprios, nenhuma
+imagem gerada, nenhum crédito consumido), publicada depois, com a v2.2 clara:
 
-## How to add a product
+- Home: hero com promessa forte ("Your kitchen is stealing your evenings"),
+  moedas flutuantes, **antes/depois arrastável** da bancada em SVG puro,
+  faixa de dores em movimento, seção "comece pela sua maior dor", seção dos
+  **3 testes de curadoria** (prova de curadoria sem número inventado),
+  cards de categoria coloridos com seta, guias com selo "SAVE THIS IDEA"
+  e captura de e-mail com benefícios visíveis.
+- Página de produto (modelo): selos de curadoria no topo, título de dor,
+  foto grande com chips de benefício + espaços de fotos de detalhe,
+  benefícios em cards, **caixa de compra com borda animada e botão âmbar
+  grande com pulso sutil e brilho ao passar o dedo/mouse**, linha de
+  confiança (preço atual/reviews/devolução conferidos na Amazon),
+  urgência honesta sem estoque/desconto/prazo inventado, comparativo
+  "sem × com", perguntas frequentes, guias relacionados, CTA final e
+  botão fixo no celular com o nome do produto.
+- Movimento: cards sobem ao aparecer na tela, hover com elevação em tudo,
+  respeito a `prefers-reduced-motion`, conteúdo legível sem JavaScript.
+- Validação refeita: 21 páginas, links internos resolvem, divulgação de
+  afiliado em todas, nenhum preço/desconto/estoque, botão com texto exato
+  (3× no modelo), `products.json` continua vazio.
 
-1. Create the product page:
-   `us/<category>/<product-slug>/index.html`
-   - Use the same header, navigation, footer, and affiliate disclosure as the other pages.
-   - Use the product's own illustrative image (never the Amazon photo).
-   - Write the description in English, with the same product shown in the image.
-   - Add a clear, prominent button with the exact text `Check Current Price on Amazon` linking to the US Amazon affiliate link.
-   - Do not invent prices, features, or reviews. Do not put a price in the image.
-2. Add one entry to `products.json` for that product:
-   ```json
-   {
-     "slug": "example-product",
-     "name": "Example Product",
-     "category": "home-living",
-     "country": "us",
-     "url": "/us/home-living/example-product/",
-     "amazon_url": "https://www.amazon.com/dp/EXAMPLE"
-   }
-   ```
-3. Push the new files. Cloudflare publishes automatically from the repository.
+## Estrutura de URLs (Pin → página → Amazon)
 
-## Rules
+- Home: `/`
+- Loja EUA: `/us/`
+- Categoria: `/us/<categoria>/` (kitchen, home-organization, home-living, furniture,
+  beauty, fashion, electronics, garden, pet-supplies, baby-kids)
+- **Produto: `/us/<categoria>/<slug>/`** — é este endereço que vai no Pin, nunca o link
+  direto da Amazon e nunca redirecionamento automático.
+- Guias salváveis: `/us/guides/<slug>/`
+- Imagem do produto: `/images/us/<categoria>/<slug>.jpg` (imagem própria, em uso,
+  nunca a foto da Amazon, sem preço na imagem)
 
-- **Never delete old product pages.** Old pages and old Pins can still generate sales.
-  Only remove a page if the product is discontinued or its Amazon link is broken.
-- **Never use the Amazon product photo.** Use a new illustrative image that keeps the product recognizable.
-- **Never show a fixed price, discount, or stock level on a product page.** Prices, discounts, and stock change often on Amazon. Do not write a price, a discount percentage, or "in stock / out of stock" on the page or in the image.
-- **Amazon button text (always the same):** `Check Current Price on Amazon` — a prominent button linking to the product on Amazon with the affiliate link. The reader checks the current price on Amazon at purchase time; that is the real price.
-- Keep every page in English for the US store. Other countries/languages get their own folder later (for example `ca/`, `uk/`), reusing the same structure — do not rebuild the site.
-- No passwords, tokens, or keys in this repository, ever.
+## Como publicar o primeiro produto real
 
-## Expanding later
+1. Abner manda print do produto no app da Amazon + link de afiliado gerado na
+   Amazon Associates (computador). Nada de preço, desconto ou estoque na página.
+2. Abner gera a imagem no Nano Banana 3: produto fiel e reconhecível, em uso real
+   numa casa americana, sem texto de preço. Salvar como
+   `images/us/<categoria>/<slug>.jpg` (leve, ideal abaixo de 300 KB).
+3. Copiar `templates/product-template.html` para `us/<categoria>/<slug>/index.html`
+   e trocar todos os campos `[entre colchetes]`: título com palavra-chave primeiro,
+   descrição em inglês, benefícios conferidos no anúncio, botão
+   `Check Current Price on Amazon` (texto exato) apontando para o link de afiliado,
+   aviso `As an Amazon Associate I earn from qualifying purchases.` junto ao botão.
+   Remover a meta `noindex` e ajustar canonical/OG para a URL do produto.
+4. Registrar o produto em `products.json` e ligar o card na página da categoria
+   (trocar o estado vazio pelo primeiro card real).
+5. Só então, com aprovação do Abner: push no GitHub / deploy no Cloudflare,
+   testar a página no celular, tocar no botão e conferir se abre o produto certo
+   na Amazon EUA. Depois criar o Pin (imagem do Nano Banana, título/descrição em
+   inglês com palavra-chave, link = página do produto neste site).
+6. Misturar Pin salvável (guia) + Pin de produto, palavra-chave pesquisada antes
+   do produto. Nunca apagar página antiga de produto.
 
-- New country: add a folder like `ca/` with the same `index.html` + category structure.
-- New language: add translated pages under that country's folder.
-- Custom domain: connect it in Cloudflare Pages/Workers settings; keep old URLs working or add redirects.
+## Regras obrigatórias (Amazon Associates)
+
+- Nunca preço fixo, desconto ou estoque na página, na imagem ou no Pin.
+- Botão sempre com o texto exato `Check Current Price on Amazon`.
+- Aviso `As an Amazon Associate I earn from qualifying purchases.` junto ao link.
+- Fluxo Pin → página do produto no site → Amazon. Sem redirect automático,
+  sem foto da Amazon, sem link direto do Pin para a Amazon.
+- Nunca inventar produto, preço, avaliação, teste ou link de afiliado.
+- Quando o domínio próprio chegar: apontar o mesmo site para o domínio do Abner
+  e redirecionar o endereço antigo, mantendo as URLs `/us/...` iguais.
+
+## Pré-visualizar localmente
+
+```sh
+cd site-v2 && python3 -m http.server 8765
+# abrir http://localhost:8765/ e http://localhost:8765/templates/product-template.html
+```
+
+## v2.2 — clara e neutra (2026-12-21, aprovação do Abner)
+
+Ele abriu o arquivo local no celular, viu página escura (CSS não carregado fora do
+site publicado) e pediu psicologia das cores: ambiente claro para a pessoa querer
+ficar. Ajuste publicado: branco/creme bem claro dominante, texto escuro legível,
+verde-pinho só em título, faixa de destaque e botão, botão âmbar chamativo,
+`color-scheme: light` + `theme-color` claro para o celular não escurecer a página.
