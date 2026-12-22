@@ -131,3 +131,14 @@ botões do hero empilham em largura total no celular, selos quebram linha,
 antes/depois sem título sobreposto e sem rotação no celular, categorias em
 2 colunas, `overflow-x:clip` e CSS com versão na URL para não ficar preso
 em cache antigo.
+
+## v2.4 — botão fixo desde a entrada (2026-12-21, pedido do Abner)
+
+Na página de produto, a barra fixa do celular com o botão
+`Check Current Price on Amazon` agora aparece **desde que a pessoa entra**,
+sem precisar descer a página (antes só surgia depois que a caixa de compra
+saía da tela). É CSS puro, sem gatilho de rolagem; o fim da página ganhou
+respiro para a barra não cobrir texto nem rodapé, e o aviso de afiliado vai
+junto na própria barra. Vale para o modelo de produto: os próximos já
+nascem assim. No computador a barra continua oculta (a caixa de compra fica
+visível ao lado da foto).

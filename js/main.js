@@ -50,20 +50,9 @@
     });
   });
 
-  /* Sticky buy button on product pages (mobile): appears after the main
-     buy box scrolls out of view, so the Amazon button is always one tap away. */
-  var sticky = document.querySelector(".sticky-cta");
-  var buyBox = document.querySelector(".buy-box");
-  if (sticky && buyBox && "IntersectionObserver" in window) {
-    new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          sticky.classList.toggle("show", !entry.isIntersecting && entry.boundingClientRect.top < 0);
-        });
-      },
-      { threshold: 0 }
-    ).observe(buyBox);
-  }
+  /* Sticky buy button on product pages (mobile): visible from the moment
+     the page opens (pure CSS, no scroll trigger), so the Amazon button is
+     always one tap away and nobody has to scroll to find it. */
 
   /* Current year in footer */
   document.querySelectorAll("[data-year]").forEach(function (el) {
