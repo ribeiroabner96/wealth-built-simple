@@ -238,5 +238,29 @@
   "slug": "zulay-milk-frother",
   "url": "/us/kitchen/zulay-milk-frother/",
   "pin_image_local": "images/us/kitchen/zulay-milk-frother.jpg"
+ },
+ {
+  "amazon_url": "https://www.amazon.com/dp/B0BPFXBPP2/ref=cm_sw_r_as_gl_apa_gl_i_NZ6CER3FDV396KKJQYYF?linkCode=ml1&tag=abnerbrito21-20&linkId=5e22934b711d4cd64e4e1ba5d049a7f8&gaOptInStatus=true",
+  "category": "kitchen",
+  "country": "us",
+  "headline": "The shelf that lives on top of your stove",
+  "image": "/images/us/kitchen/awoke-stove-top-shelf.svg",
+  "name": "AWOKE Stove Top Shelf 30 Inch - Silicone Magnetic Shelf for Stove Top with Dividers, Kitchen Spice Organizer",
+  "published": "2026-12-24",
+  "slug": "awoke-stove-top-shelf",
+  "url": "/us/kitchen/awoke-stove-top-shelf/",
+  "pin_image_local": "images/us/kitchen/awoke-stove-top-shelf.jpg"
+ },
+ {
+  "amazon_url": "https://www.amazon.com/dp/B07SN8KFHM/ref=cm_sw_r_as_gl_apa_gl_i_ZD0VH02RRYZXRQBMWQCK?linkCode=ml1&tag=abnerbrito21-20&linkId=e084c752cb5447321b9c2bf672e334ef&gaOptInStatus=true",
+  "category": "kitchen",
+  "country": "us",
+  "headline": "One touch opens any jar",
+  "image": "/images/us/kitchen/electric-jar-opener.svg",
+  "name": "Electric Jar Opener - One-Touch Automatic Hands-Free Jar Opener, White",
+  "published": "2026-12-24",
+  "slug": "electric-jar-opener",
+  "url": "/us/kitchen/electric-jar-opener/",
+  "pin_image_local": "images/us/kitchen/electric-jar-opener.jpg"
  }
 ]
